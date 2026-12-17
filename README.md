@@ -1,6 +1,6 @@
 # Laptop-status
 
-Et lille værktøj udviklet til N. Zahle sSkole der holder øje med, hvornår skolens bærbare Windows computere sidst har været tændt og på netværket, og hvornår de sidst er blevet tilset.
+Et lille værktøj udviklet til N. Zahles Skole der holder øje med, hvornår skolens bærbare Windows computere sidst har været tændt og på netværket, og hvornår de sidst er blevet tilset.
 
 Hver bærbar kører PowerShell-scriptet checkin.ps1 ved opstart, som melder sig ind ("checker ind") hos en lille webserver skrevet i Python. Serveren gemmer tidspunkterne i en CSV-fil og viser en oversigt i browseren. Maskiner, der ikke har været brugt eller tilset længe, bliver markeret med først orange og derefter rød farve.
 
@@ -25,7 +25,7 @@ Hver bærbar kører PowerShell-scriptet checkin.ps1 ved opstart, som melder sig 
 Ret disse to værdier øverst i `laptopstatus.py`:
 
 ```python
-KODEORD = "skift til eget kodeord"   # Kodeord til oversigtssiden (brugernavn: admin)
+KODEORD = "skift til eget kodeord"   # Kodeord til oversigtssiden (brugernavnet er: admin)
 TOKEN   = "skift til eget token"     # Skal være det samme som i checkin.ps1
 ```
 
@@ -41,7 +41,7 @@ Start serveren:
 python laptopstatus.py
 ```
 
-Oversigten kan nu åbnes på `http://<server>:8080/` med brugernavnet `admin` og det kodeord, du har valgt.
+Oversigten kan nu åbnes på `http://<server>:8080/` med brugernavnet `admin` og kodeordet der er sat i laptopstatus.py.
 
 ### 2. De bærbare
 
@@ -52,11 +52,21 @@ $Server = "din-server.example.dk"   # Serverens adresse
 $Token  = "skift til eget token"    # Skal være det samme som TOKEN i laptopstatus.py
 ```
 
-Kør scriptet ved opstart eller login, fx med Windows Opgavestyring (Task Scheduler) eller en GPO / Intune. Scriptet:
+Du kan også justere:
 
-1. venter op til 2 minutter på, at netværket og serveren kan nås
+- `$NetTimeout`: hvor lang tid netværket prøves i før det opgives (standard 120 sekunder)
+- `$NetRetryTime`: ventetid mellem test af netværkforbindelse (standard 5 sekunder)
+- `$MaxTries`: hvor mange gange checkin skal prøves før det opgives (standard 5)
+- `$TimeOut`: timeout for checkin forsøg (standard 10 sekunder)
+- `$NextTryWaitTime`: ventetid mellem checkin forsøg (standard 30 sekunder)
+
+Kør scriptet ved opstart eller login, f.eks. med Windows Opgavestyring, en GPO / Intune, eller via Run-nøglen i registreringsdatabasen.
+
+Scriptet:
+
+1. venter op til $NetTimeout på, at netværket og serveren kan nås
 2. sender computernavnet og tokenen til `/checkin`
-3. prøver igen op til 5 gange med 30 sekunders mellemrum, hvis det fejler
+3. prøver igen op til $MaxTries gange med $NextTryWaitTime sekunders mellemrum, hvis det fejler
 
 ## Brug af oversigtssiden
 
