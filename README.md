@@ -1,0 +1,71 @@
+# Laptop-status
+
+Et lille værktøj der holder øje med, hvornår skolens bærbare Windows computere sidst har været tændt og på netværket, og hvornår de sidst er blevet tilset.
+
+Hver bærbar kører PowerShell-scriptet checkin.ps1 ved opstart, som melder sig ind ("checker ind") hos en lille webserver skrevet i Python. Serveren gemmer tidspunkterne i en CSV-fil og viser en oversigt i browseren. Maskiner, der ikke har været brugt eller tilset længe, bliver markeret med først orange og derefter rød farve.
+
+## Indhold
+
+| Fil | Beskrivelse |
+|---|---|
+| `laptopstatus.py` | Webserveren med oversigtssiden og checkin-endpointet |
+| `checkin.ps1` | Scriptet der køres på hver bærbar og melder den ind |
+| `laptops.example.csv` | Eksempel på CSV-filen (den rigtige `laptops.csv` oprettes automatisk) |
+| `favicon.ico` | favicon til oversigtssiden
+
+## Krav
+
+- **Server:** Python 3. Der bruges kun standardbiblioteket.
+- **Bærbare:** Windows med PowerShell.
+
+## Opsætning
+
+### 1. Serveren
+
+Ret disse to værdier øverst i `laptopstatus.py`:
+
+```python
+KODEORD = "skift til eget kodeord"   # Kodeord til oversigtssiden (brugernavn: admin)
+TOKEN   = "skift til eget token"     # Skal være det samme som i checkin.ps1
+```
+
+Du kan også justere:
+
+- `PORT`: standard er `8080`
+- `DAGE_KRITISK`: efter så mange dage uden checkin vises antallet med orange (standard 60)
+- `DAGE_ALARM`: efter så mange dage uden checkin vises antallet med rødt (standard 90)
+
+Start serveren:
+
+```
+python laptopstatus.py
+```
+
+Oversigten kan nu åbnes på `http://<server>:8080/` med brugernavnet `admin` og det kodeord, du har valgt.
+
+### 2. De bærbare
+
+Ret disse to værdier øverst i `checkin.ps1`:
+
+```powershell
+$Server = "din-server.example.dk"   # Serverens adresse
+$Token  = "skift til eget token"    # Skal være det samme som TOKEN i laptopstatus.py
+```
+
+Kør scriptet ved opstart eller login, fx med Windows Opgavestyring (Task Scheduler) eller en GPO / Intune. Scriptet:
+
+1. venter op til 2 minutter på, at netværket og serveren kan nås
+2. sender computernavnet og tokenen til `/checkin`
+3. prøver igen op til 5 gange med 30 sekunders mellemrum, hvis det fejler
+
+## Brug af oversigtssiden
+
+- **Kolonneoverskrifterne** sorterer tabellen.
+- **Note:** skriv en note og tryk Enter for at gemme den.
+- **Tilset:** registrerer, at maskinen er blevet tilset i dag.
+- **Slet:** fjerner maskinen fra listen. Den kommer automatisk tilbage næste gang den checker ind.
+
+## Sikkerhed
+
+- Trafikken går over almindelig HTTP. Token og kodeord sendes derfor ukrypteret og bør kun bruges på skolens interne netværk.
+- Læg ikke rigtige tokens, kodeord eller `laptops.csv` på GitHub. `laptops.csv` er udelukket via `.gitignore`.
