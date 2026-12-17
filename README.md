@@ -15,7 +15,7 @@ Hver bærbar kører PowerShell-scriptet checkin.ps1 ved opstart, som melder sig 
 
 ## Krav
 
-- **Server:** Python 3. Der bruges kun standardbiblioteket.
+- **Server:** Python 3 (der bruges kun standardbiblioteket). Skal kunne svarer på echo requests.
 - **Bærbare:** Windows med PowerShell.
 
 ## Opsætning
