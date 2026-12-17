@@ -1,7 +1,7 @@
 #################################################
 # Gennemfører et checkin på laptop-status siden #
 #################################################
-# Køres via Run-nøglen i registreringsdatabasen:
+# Kør via Run-nøgle i registreringsdatabasen:
 # HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run 
 # Ny tekskstreng: powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "Drev:\sti\til\checkin.ps1"
 
