@@ -65,7 +65,7 @@ Kør scriptet ved opstart eller login, f.eks. med Windows Opgavestyring, en GPO 
 Scriptet:
 
 1. venter op til `$NetTimeout` på, at netværket og serveren kan nås
-2. sender computernavnet og tokenen til `/checkin`
+2. sender computernavn og token til `/checkin`
 3. prøver igen op til `$MaxTries` gange med `$NextTryWaitTime` sekunders mellemrum, hvis det fejler
 
 ## Brug af oversigtssiden
