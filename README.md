@@ -84,4 +84,4 @@ Følgende forbindelser skal være tilladt fra de computere, der afvikler scripte
 
 ## Sikkerhed
 
-- Trafikken går over almindelig HTTP. Token og kodeord sendes derfor ukrypteret og bør kun bruges på skolens interne netværk.
+- Trafikken foregår via almindelig HTTP, hvilket betyder, at token og adgangskode sendes ukrypteret. Løsningen bør derfor udelukkende anvendes på skolens interne netværk og først efter en konkret vurdering af de tilhørende sikkerhedsrisici.
