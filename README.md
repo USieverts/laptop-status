@@ -60,7 +60,7 @@ Du kan også justere:
 - `$TimeOut`: timeout for checkin forsøg (standard 10 sekunder)
 - `$NextTryWaitTime`: ventetid mellem checkin forsøg (standard 30 sekunder)
 
-Kør scriptet ved opstart eller login, f.eks. med Windows Opgavestyring, en GPO / Intune, eller via Run-nøglen i registreringsdatabasen.
+Kør scriptet ved opstart eller login, f.eks. med Windows Opgavestyring, en GPO / Intune, eller via Run-nøgle i registreringsdatabasen.
 
 Scriptet:
 
@@ -68,12 +68,14 @@ Scriptet:
 2. sender computernavn og token til `/checkin`
 3. prøver igen op til `$MaxTries` gange med `$NextTryWaitTime` sekunders mellemrum, hvis det fejler
 
+Er maskinen ikke på listen bliver den automatisk tilføjet.
+
 ## Brug af oversigtssiden
 
 - **Kolonneoverskrifterne** sorterer tabellen.
 - **Note:** skriv en note og tryk Enter for at gemme den.
 - **Tilset:** registrerer, at maskinen er blevet tilset i dag.
-- **Slet:** fjerner maskinen fra listen. Den kommer automatisk tilbage næste gang den checker ind.
+- **Slet:** fjerner maskinen fra listen.
 
 ## Firewall
 
