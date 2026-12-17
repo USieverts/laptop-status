@@ -83,8 +83,8 @@ Følgende forbindelser skal være tilladt fra de computere, der afvikler scripte
 
 | Port | Beskrivelse |
 |---|---|
-| `TCP port 8080` | Bruges til at chekce maskinen ind med |
-| `ICMP 8 (Echo Request)` | Bruges til at teste netværket med |
+| `TCP port 8080` | Porten webserveren svarer på (skal matche PORT i laptopstatus.py) |
+| `ICMP 8 (Echo Request)` | Bruges til at teste netværket |
 
 ## Sikkerhed
 
