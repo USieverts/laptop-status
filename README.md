@@ -1,6 +1,6 @@
 # Laptop-status
 
-Et lille værktøj der holder øje med, hvornår skolens bærbare Windows computere sidst har været tændt og på netværket, og hvornår de sidst er blevet tilset.
+Et lille værktøj udviklet til N. Zahle sSkole der holder øje med, hvornår skolens bærbare Windows computere sidst har været tændt og på netværket, og hvornår de sidst er blevet tilset.
 
 Hver bærbar kører PowerShell-scriptet checkin.ps1 ved opstart, som melder sig ind ("checker ind") hos en lille webserver skrevet i Python. Serveren gemmer tidspunkterne i en CSV-fil og viser en oversigt i browseren. Maskiner, der ikke har været brugt eller tilset længe, bliver markeret med først orange og derefter rød farve.
 
