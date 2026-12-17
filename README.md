@@ -85,4 +85,3 @@ Følgende forbindelser skal være tilladt fra de computere, der afvikler scripte
 ## Sikkerhed
 
 - Trafikken går over almindelig HTTP. Token og kodeord sendes derfor ukrypteret og bør kun bruges på skolens interne netværk.
-- Læg ikke rigtige tokens, kodeord eller `laptops.csv` på GitHub. `laptops.csv` er udelukket via `.gitignore`.
