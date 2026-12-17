@@ -81,8 +81,10 @@ Er maskinen ikke på listen bliver den automatisk tilføjet.
 
 Følgende forbindelser skal være tilladt fra de computere, der afvikler scriptet, til serveren, der hoster webserveren:
 
-- TCP port 8080
-- ICMP 8 (Echo Request)
+| Port | Beskrivelse |
+|---|---|
+| `TCP port 8080` | Bruges til at chekce maskinen ind med |
+| `ICMP 8 (Echo Request)` | Bruges til at teste netværket med |
 
 ## Sikkerhed
 
