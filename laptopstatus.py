@@ -66,6 +66,34 @@ def dage_siden_sidst(sidst_dato):
     return str(antal_dage)
 
 
+# Kolonneoverskrifter: (sorteringsnøgle, tekst)
+KOLONNER = [("navn", "Maskine"), ("note", "Note"),
+            ("sidst_brugt", "Dato for sidste checkin"), ("sidst_tilset", "Dato for sidste tilsyn"),
+            ("dage_brugt", "Dage uden checkin"), ("dage_tilset", "Dage uden tilsyn")]
+SORTERINGER = [k for k, _ in KOLONNER]
+
+
+def sorter(raekker, sort, desc):
+    # "Dage uden ..." er omvendt af datoen: færrest dage = nyeste dato
+    if sort.startswith("dage_"):
+        felt = "sidst_" + sort[5:]
+        desc = not desc
+    else:
+        felt = sort
+    noegle = lambda r: (r.get(felt) or "").lower()
+    med = sorted((r for r in raekker if r.get(felt)), key=noegle, reverse=desc)
+    uden = sorted((r for r in raekker if not r.get(felt)), key=lambda r: r["navn"])
+    return med + uden       # tomme felter altid nederst
+
+
+def overskrift(noegle, tekst, sort, desc):
+    # Første klik sorterer stigende; klik igen på samme kolonne vender rækkefølgen
+    href = f"/?sort={noegle}"
+    if noegle == sort and not desc:
+        href += "&desc=1"
+    return f"<th><a href='{href}'>{tekst}</a></th>"
+
+
 def saet_note(navn, note):
     data = laes()
     if navn in data:
@@ -150,11 +178,12 @@ class HttpHandler(BaseHTTPRequestHandler):
         
         if url.path != "/":
             return self.send_error(404)
-        sort = parse_qs(url.query).get("sort", ["navn"])[0]
-        
-        if sort not in FELTER:    
+        q = parse_qs(url.query)
+        sort = q.get("sort", ["navn"])[0]
+        if sort not in SORTERINGER:
             sort = "navn"
-        raekker = sorted(laes().values(), key=lambda r: r.get(sort, ""))
+        desc = q.get("desc", ["0"])[0] == "1"
+        raekker = sorter(laes().values(), sort, desc)
         tr = "".join(
             f"<tr><td><form method=post action=/slet onsubmit=\"return confirm('Slet {html.escape(r['navn'])}?')\">"
                 f"<input type=hidden name=navn value='{html.escape(r['navn'])}'>"
@@ -178,12 +207,7 @@ class HttpHandler(BaseHTTPRequestHandler):
                 "<table>"
                 "<tr>"
                 "<th></th>"
-                "<th><a href='/?sort=navn'>Maskine</a></th>"
-                "<th><a href='/?sort=note'>Note</a></th>"
-                "<th><a href='/?sort=sidst_brugt'>Dato for sidste checkin</a></th>"
-                "<th><a href='/?sort=sidst_tilset'>Dato for sidste tilsyn</a></th>"
-                "<th><a href='/?sort=sidst_brugt'>Dage uden checkin</a></th>"
-                "<th><a href='/?sort=sidst_tilset'>Dage uden tilsyn</a></th>"
+                + "".join(overskrift(k, tekst, sort, desc) for k, tekst in KOLONNER) +
                 "<th></th>"
                 "</tr>"
                 + tr + "</table>")
