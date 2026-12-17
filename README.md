@@ -75,6 +75,13 @@ Scriptet:
 - **Tilset:** registrerer, at maskinen er blevet tilset i dag.
 - **Slet:** fjerner maskinen fra listen. Den kommer automatisk tilbage næste gang den checker ind.
 
+## Firewall
+
+Følgende forbindelser skal være tilladt fra de computere, der afvikler scriptet, til serveren, der hoster webserveren:
+
+- TCP port 8080
+- ICMP 8 (Echo Request)
+
 ## Sikkerhed
 
 - Trafikken går over almindelig HTTP. Token og kodeord sendes derfor ukrypteret og bør kun bruges på skolens interne netværk.
